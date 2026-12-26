@@ -1,0 +1,12 @@
+node_modules/
+.env*
+*.log
+*.zip
+*.docx
+*.pdf
+*.mp4
+*.csv
+*.pem
+*.key
+*.png
+*.jpg

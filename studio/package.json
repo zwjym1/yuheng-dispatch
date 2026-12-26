@@ -1,0 +1,24 @@
+{
+  "name": "studio",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node verify.mjs",
+    "test:ui": "node integration.mjs",
+    "build": "esbuild work.js --bundle --minify --outfile=dist/work.js",
+    "build:work": "npm run build"
+  },
+  "keywords": [],
+  "author": "",
+  "type": "module",
+  "dependencies": {
+    "esbuild": "^0.28.2",
+    "howler": "^2.2.4",
+    "lucide": "^1.96.0",
+    "motion": "^15.0.3",
+    "playwright-core": "^1.66.1"
+  },
+  "private": true
+}

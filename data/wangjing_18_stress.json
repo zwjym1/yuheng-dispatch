@@ -1,0 +1,231 @@
+{
+  "schema": "geoterritory.snapshot.v2",
+  "id": "wangjing_18_stress",
+  "label": "望京模拟 · 18 店",
+  "dataSourceTag": "SYNTHETIC_SMALL_SAMPLE_STRESS",
+  "note": "离线合成数据，仅用于调度演练。",
+  "rawRetained": false,
+  "barrierAxisY": 0.44,
+  "beixiaoheBridgeHook": null,
+  "qianyuCurve": [],
+  "peakWindows": [
+    {
+      "id": "LUNCH",
+      "label": "午饭点禁入窗",
+      "startMin": 150,
+      "endMin": 270,
+      "startTime": "11:30",
+      "endTime": "13:30",
+      "peakIndex": 100
+    },
+    {
+      "id": "DINNER",
+      "label": "晚饭点禁入窗",
+      "startMin": 510,
+      "endMin": 630,
+      "startTime": "17:30",
+      "endTime": "19:30",
+      "peakIndex": 97
+    }
+  ],
+  "stores": [
+    {
+      "id": "S01",
+      "label": "演练门店 S01",
+      "bank": "N",
+      "x": 0.18,
+      "y": 0.18,
+      "tier": "DEEP",
+      "serviceMin": 42,
+      "potential": 92,
+      "zone": "北苑西"
+    },
+    {
+      "id": "S02",
+      "label": "演练门店 S02",
+      "bank": "N",
+      "x": 0.28,
+      "y": 0.22,
+      "tier": "TOUCH",
+      "serviceMin": 18,
+      "potential": 48,
+      "zone": "北苑西"
+    },
+    {
+      "id": "S03",
+      "label": "演练门店 S03",
+      "bank": "N",
+      "x": 0.34,
+      "y": 0.14,
+      "tier": "TOUCH",
+      "serviceMin": 20,
+      "potential": 54,
+      "zone": "北苑西"
+    },
+    {
+      "id": "S04",
+      "label": "演练门店 S04",
+      "bank": "N",
+      "x": 0.48,
+      "y": 0.2,
+      "tier": "DEEP",
+      "serviceMin": 45,
+      "potential": 96,
+      "zone": "来广营"
+    },
+    {
+      "id": "S05",
+      "label": "演练门店 S05",
+      "bank": "N",
+      "x": 0.56,
+      "y": 0.16,
+      "tier": "TOUCH",
+      "serviceMin": 16,
+      "potential": 44,
+      "zone": "来广营"
+    },
+    {
+      "id": "S06",
+      "label": "演练门店 S06",
+      "bank": "N",
+      "x": 0.62,
+      "y": 0.27,
+      "tier": "TOUCH",
+      "serviceMin": 19,
+      "potential": 51,
+      "zone": "来广营"
+    },
+    {
+      "id": "S07",
+      "label": "演练门店 S07",
+      "bank": "N",
+      "x": 0.78,
+      "y": 0.19,
+      "tier": "DEEP",
+      "serviceMin": 38,
+      "potential": 85,
+      "zone": "东湖"
+    },
+    {
+      "id": "S08",
+      "label": "演练门店 S08",
+      "bank": "N",
+      "x": 0.84,
+      "y": 0.28,
+      "tier": "TOUCH",
+      "serviceMin": 17,
+      "potential": 46,
+      "zone": "东湖"
+    },
+    {
+      "id": "S09",
+      "label": "演练门店 S09",
+      "bank": "S",
+      "x": 0.22,
+      "y": 0.62,
+      "tier": "DEEP",
+      "serviceMin": 46,
+      "potential": 98,
+      "zone": "望京西"
+    },
+    {
+      "id": "S10",
+      "label": "演练门店 S10",
+      "bank": "S",
+      "x": 0.3,
+      "y": 0.7,
+      "tier": "TOUCH",
+      "serviceMin": 19,
+      "potential": 52,
+      "zone": "望京西"
+    },
+    {
+      "id": "S11",
+      "label": "演练门店 S11",
+      "bank": "S",
+      "x": 0.35,
+      "y": 0.58,
+      "tier": "TOUCH",
+      "serviceMin": 17,
+      "potential": 47,
+      "zone": "望京西"
+    },
+    {
+      "id": "S12",
+      "label": "演练门店 S12",
+      "bank": "S",
+      "x": 0.49,
+      "y": 0.66,
+      "tier": "DEEP",
+      "serviceMin": 44,
+      "potential": 95,
+      "zone": "望京SOHO"
+    },
+    {
+      "id": "S13",
+      "label": "演练门店 S13",
+      "bank": "S",
+      "x": 0.55,
+      "y": 0.74,
+      "tier": "TOUCH",
+      "serviceMin": 20,
+      "potential": 56,
+      "zone": "望京SOHO"
+    },
+    {
+      "id": "S14",
+      "label": "演练门店 S14",
+      "bank": "S",
+      "x": 0.6,
+      "y": 0.61,
+      "tier": "TOUCH",
+      "serviceMin": 18,
+      "potential": 49,
+      "zone": "望京SOHO"
+    },
+    {
+      "id": "S15",
+      "label": "演练门店 S15",
+      "bank": "S",
+      "x": 0.72,
+      "y": 0.72,
+      "tier": "DEEP",
+      "serviceMin": 40,
+      "potential": 88,
+      "zone": "大山子"
+    },
+    {
+      "id": "S16",
+      "label": "演练门店 S16",
+      "bank": "S",
+      "x": 0.79,
+      "y": 0.64,
+      "tier": "TOUCH",
+      "serviceMin": 16,
+      "potential": 43,
+      "zone": "大山子"
+    },
+    {
+      "id": "S17",
+      "label": "演练门店 S17",
+      "bank": "S",
+      "x": 0.85,
+      "y": 0.76,
+      "tier": "TOUCH",
+      "serviceMin": 19,
+      "potential": 50,
+      "zone": "大山子"
+    },
+    {
+      "id": "S18",
+      "label": "演练门店 S18",
+      "bank": "S",
+      "x": 0.46,
+      "y": 0.84,
+      "tier": "TOUCH",
+      "serviceMin": 17,
+      "potential": 45,
+      "zone": "望京南"
+    }
+  ]
+}

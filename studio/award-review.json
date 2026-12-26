@@ -1,0 +1,81 @@
+{
+  "synthetic": true,
+  "opts": {
+    "scenario": "wangjing_60_real",
+    "k": 6,
+    "forbidBarrier": true,
+    "avoidPeak": true,
+    "maxWorkMin": 360
+  },
+  "durations": [
+    15,
+    30,
+    45,
+    60
+  ],
+  "results": [
+    {
+      "index": 0,
+      "baseFailed": false,
+      "walk": 127.04,
+      "cv": 16.06,
+      "cases": 240,
+      "failedBefore": 84,
+      "rescued": 6,
+      "stillFailed": 78,
+      "newFailures": 0,
+      "changedWhileFeasible": 113,
+      "walkAndCvWorse": 36,
+      "leaveDeferred": [
+        5,
+        3,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "index": 1,
+      "baseFailed": false,
+      "walk": 166.02,
+      "cv": 13.91,
+      "cases": 240,
+      "failedBefore": 80,
+      "rescued": 6,
+      "stillFailed": 74,
+      "newFailures": 0,
+      "changedWhileFeasible": 117,
+      "walkAndCvWorse": 42,
+      "leaveDeferred": [
+        5,
+        3,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "index": 2,
+      "baseFailed": false,
+      "walk": 233.47,
+      "cv": 12.77,
+      "cases": 240,
+      "failedBefore": 94,
+      "rescued": 17,
+      "stillFailed": 77,
+      "newFailures": 0,
+      "changedWhileFeasible": 126,
+      "walkAndCvWorse": 55,
+      "leaveDeferred": [
+        4,
+        3,
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  ]
+}
