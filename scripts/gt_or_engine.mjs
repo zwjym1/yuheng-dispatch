@@ -60,7 +60,7 @@ function enrichStore(s, idx) {
   if (s.tier === 'DEEP') taskType = 'KA深谈';
   else if (idx % 2 === 0) taskType = '新签陌拜';
   if (['KA深谈','新签陌拜','老客巡检'].includes(s.taskType)) taskType = s.taskType;
-  let windowNote = '正餐避双饭点 11:30–13:30 / 17:30–19:30（千舆实证）';
+  let windowNote = '正餐避双饭点 11:30–13:30 / 17:30–19:30（演练排班假设）';
   if (/早餐|烘焙/.test(s.label)) windowNote = '早餐避 07:00–09:30（可调先验）';
   else if (/烧烤|火锅/.test(s.label)) windowNote = '夜宵白天仅触达/避晚高峰（可调先验）';
   const navUrl = `https://uri.amap.com/navigation?to=${lng},${lat},${encodeURIComponent(s.label)}&mode=walk`;
@@ -176,7 +176,7 @@ function evalPartition(stores, peakWindows, assign, k, weights, maxWorkMin, forb
     const reasons = [];
     if (forbidBarrier && crossings > 0) reasons.push(`违背禁跨河约束（跨北小河 ${crossings} 次）`);
     if (overtimeMin > 0) reasons.push(`超时 +${overtimeMin} min（上限 ${maxWorkMin} min）`);
-    if (peakHits > 0) reasons.push(`穿入千舆饭点禁入窗 ${peakHits} 次`);
+    if (peakHits > 0) reasons.push(`穿入设定的饭点禁入窗 ${peakHits} 次`);
     const status = reasons.length > 0 ? 'RED' : (totalWorkMin > maxWorkMin * 0.88 ? 'YELLOW' : 'GREEN');
     if (overtimeMin > 0) rejectedBd += 1;
     totalWalkMin += walkMin; totalCrossings += crossings; totalPeakViol += peakHits;

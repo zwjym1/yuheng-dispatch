@@ -384,7 +384,7 @@ function compare(){
  const mixed=DATA.some(s=>s.metrics.verifiedSegments)&&!DATA.every(s=>s.metrics.verifiedSegments===s.metrics.totalSegments)
  const changed=DATA.some(s=>s.event||s.deferred.length)
  const why=changed?'含人工调整或离岗演练，请优先核对任务归属和延期。':mixed?'还有未核实的路段，暂不按步行时长推荐方案。':session.source!=='sample'&&DATA.some(s=>s.metrics.totalSegments>s.metrics.verifiedSegments)?'步行时长均为估算，请先校准再比较。':pick?'若工时 CV 需控制在 15% 以内，满足约束且预计步行最少的是「'+titles[DATA.indexOf(pick)]+'」。':'暂无方案同时满足当前限制和 15% 工时 CV 参考线。建议检查工时上限和人员配置。'
- show('方案对比',(DATA.some(s=>s.events?.some(e=>e.type!=='move'))?(eventLog(sol())||'<p>请撤销其他方案中的运营事件再进行压力测试。</p>'):button('stress',icon(TriangleAlert)+'出发前压力测试','primary'))+'<div class="risk">'+why+'</div>'+reviewCoverage()+'<table><tr><th>团队指标</th>'+titles.map((t,i)=>'<th class="'+(i===plan?'on':'')+'">'+t+(DATA[i].event?'*':'')+'</th>').join('')+'</tr>'+rows.map(([name,key,u=''])=>'<tr><td>'+name+'</td>'+DATA.map((s,i)=>'<td class="'+(i===plan?'on':'')+'">'+(typeof key==='function'?key(s):s.metrics[key])+u+'</td>').join('')+'</tr>').join('')+'<tr><td>地图</td>'+titles.map((_,i)=>'<td>'+button('plan'+i,i===plan?'当前':'切换',i===plan?'':'link')+'</td>').join('')+'</tr></table><p>CV 为标准差除以均值，越小越均衡。* 表示已调整。潜力为评分，不能直接预测收入。街区与折中方案优先同岸分组，综合权重允许按设置尝试跨岸。</p>')
+ show('方案对比',(DATA.some(s=>s.events?.some(e=>e.type!=='move'))?(eventLog(sol())||'<p>请撤销其他方案中的运营事件再进行压力测试。</p>'):button('stress',icon(TriangleAlert)+'出发前压力测试','primary'))+'<div class="risk">'+why+'</div>'+reviewCoverage()+'<table><tr><th>团队指标</th>'+titles.map((t,i)=>'<th class="'+(i===plan?'on':'')+'">'+t+(DATA[i].event?'*':'')+'</th>').join('')+'</tr>'+rows.map(([name,key,u=''])=>'<tr><td>'+name+'</td>'+DATA.map((s,i)=>'<td class="'+(i===plan?'on':'')+'">'+(typeof key==='function'?key(s):s.metrics[key])+u+'</td>').join('')+'</tr>').join('')+'<tr><td>地图</td>'+titles.map((_,i)=>'<td>'+button('plan'+i,i===plan?'当前':'切换',i===plan?'':'link')+'</td>').join('')+'</tr></table><p>工时 CV 越小，成员间工作量越接近。* 表示已调整。潜力为评分，不能直接预测收入。街区与折中优先同岸，综合权重可按设置跨岸。同岸也可能受小区出入口限制，跨河也可能有近桥。请以步行校准结果核对耗时。</p>')
 }
 function schedule(){
  const max=day()
@@ -452,7 +452,7 @@ document.addEventListener('click',e=>{
  home:()=>setWatch(false),back:()=>select(-1),
  explore:()=>request('plan',{source:'live',refresh:true,openMap:true,opts:currentOpts()},'正在载入高德门店'),
  live:()=>request('plan',{source:'live',refresh:true,opts:currentOpts()},'正在查询高德门店'),
- sample:()=>request('plan',{source:'sample',opts:defaults},'正在恢复合成演练'),
+ sample:()=>request('plan',{source:'sample',opts:defaults,refresh:true},'正在恢复合成演练'),
  solve:()=>request('plan',{source:session.source,prefer:+$('#pref').value,opts:{k:+$('#k').value,maxWorkMin:+$('#cap').value,forbidBarrier:$('#bank').checked,avoidPeak:$('#peak').checked,weights}},'正在重新排班'),
  walk:()=>request('walk',{bdIdx:focus},'正在校准步行路线'),
  try:()=>{

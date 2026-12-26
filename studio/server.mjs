@@ -34,7 +34,10 @@ function options(o,source,stores){
  check(Number.isInteger(k)&&k>=2&&k<=6&&Number.isInteger(maxWorkMin)&&maxWorkMin>=60&&maxWorkMin<=480,'人数 2–6，净工时上限 60–480 分钟')
  const out={k,maxWorkMin,forbidBarrier:o.forbidBarrier!==false,avoidPeak:o.avoidPeak!==false,scenario:source==='sample'?'wangjing_60_real':source==='live'?'wangjing_live_poi':'imported'}
  if(stores)Object.assign(out,{smallBatch:true,k:Math.min(k,stores.length),customStores:stores,customLabel:source==='live'?'高德周边餐饮 · 任务为模拟':'自有名单',dataSourceTag:source==='live'?'AMAP_LIVE_POI_V5_EPHEMERAL':'USER_LIST'})
- if(o.weights)out.weights=Object.fromEntries(['walk','work','potential','barrier'].map(k=>[k,Math.max(0,Math.min(100,Number(o.weights[k])||0))]))
+ if(o.weights)out.weights=Object.fromEntries(['walk','work','potential','barrier']
+  .filter(k=>typeof o.weights[k]==='number'||typeof o.weights[k]==='string'&&o.weights[k].trim()!=='')
+  .filter(k=>Number.isFinite(Number(o.weights[k])))
+  .map(k=>[k,Math.max(0,Math.min(100,Number(o.weights[k])))]))
  return out
 }
 export function studioServer({allowDotEnv=true,keys=resolveRuntimeKeys({allowDotEnv}),loadPois=fetchLiveWangjingPois,walk=routeBatch}={}){

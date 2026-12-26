@@ -20,5 +20,8 @@
     "motion": "^15.0.3",
     "playwright-core": "^1.66.1"
   },
-  "private": true
+  "private": true,
+  "devDependencies": {
+    "js-sha256": "^0.11.1"
+  }
 }

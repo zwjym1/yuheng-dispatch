@@ -19,7 +19,7 @@ if not errorlevel 1 (
  start "" "http://127.0.0.1:4199/"
  exit /b 0
 )
-start "" "http://127.0.0.1:4199/"
+start "" /b node open-when-ready.mjs 4199
 node server.mjs 4199
 pause
 
